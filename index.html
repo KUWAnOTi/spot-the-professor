@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>笘居を探せ！</title>
+<title>笘一首（とまいっしゅ）</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#193e36;background-color:#f7f3e6;background-image:linear-gradient(#79632b0a 1px,transparent 1px),linear-gradient(90deg,#79632b0a 1px,transparent 1px);background-size:23px 23px;font: bold 16px system-ui,"Yu Gothic",sans-serif}
 main{width:min(94%,680px);margin:auto;padding:18px 0 36px;text-align:center}header,.line{display:flex;align-items:center;justify-content:space-between}header{border-bottom:2px solid;padding-bottom:12px;font-size:14px;letter-spacing:2px}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}button:active{transform:translateY(2px)}header button,.outline{border:1.5px solid;border-radius:30px;padding:7px 16px;font-size:14px}
@@ -37,15 +37,29 @@ body:has(#ad[open]){overflow:hidden}
 #adLink{display:flex;flex:1 0 auto;flex-direction:column;min-width:0}
 #adLink.recruit strong{font-size:min(11vw,15vh)}
 #adLink.recruit #punch{max-width:min(94vw,28em);text-wrap:balance}
+#nickname{display:block;margin:6px auto;width:100%;max-width:280px;padding:10px 12px;border:1px solid #74978b;border-radius:8px;font:inherit;color:inherit;background:white}
+.row{align-items:center;gap:9px}
+.row span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere;text-align:left}
+.row span small{display:block;color:#546761;font-weight:normal}
+.hero{padding:clamp(22px,5vh,52px) 0 14px}
+.hero h1{margin:0;letter-spacing:0;font-size:clamp(52px,16vw,92px)}
+.reading{display:flex;align-items:center;justify-content:center;gap:1em;font-size:clamp(15px,4vw,21px);letter-spacing:.4em;text-indent:.4em}
+.reading:before,.reading:after{content:"";width:2.4em;border-top:1px solid #ab813d}
+.cards{display:flex;justify-content:center;gap:.095em;margin:.28em 0 .33em}
+.cards span{display:grid;place-items:center;width:1.38em;height:1.86em;background:#fffcf0;border:.065em solid #1b5142;border-radius:.065em;box-shadow:inset 0 0 0 3px #fffcf0,inset 0 0 0 4px #cca962,0 .055em .09em #54452230}
+.cards span:first-child{transform:rotate(-8deg) translateY(.08em);color:#ba3926}
+.cards span:nth-child(2){transform:translateY(-.055em);z-index:1}
+.cards span:last-child{transform:rotate(8deg) translateY(.08em)}
+.motto{font:bold clamp(17px,5vw,26px)/1.6 "Yu Mincho","Hiragino Mincho ProN",serif;color:#ad3626;letter-spacing:.06em;margin:0 0 16px}
 </style></head><body><main>
 <header><span>◉　笘居研究室</span><button id="sound">♪ 音あり</button></header>
 <section id="home">
 <div class="hero">
-<svg class="art" viewBox="0 0 320 154" aria-hidden="true">
-<g fill="#e7dfc8" stroke="#c3b89a" stroke-width="1.5"><rect x="15" y="42" width="77" height="82" rx="8" transform="rotate(-12 53 83)"/><rect x="228" y="34" width="77" height="82" rx="8" transform="rotate(11 266 75)"/></g>
-<g font-size="49" fill="#847f69" text-anchor="middle"><text x="53" y="101" transform="rotate(-12 53 83)">苫</text><text x="266" y="93" transform="rotate(11 266 75)">笛</text></g>
-<path d="M191 105L235 147" stroke="#173f36" stroke-width="18" stroke-linecap="round"/><circle cx="151" cy="67" r="60" fill="#fffdf4" stroke="#173f36" stroke-width="9"/><text x="151" y="95" text-anchor="middle" fill="#c9432d" font-size="79">笘</text><path d="M211 20l13 -14m-4 29 19 -5M86 121l-12 14" stroke="#c9432d" stroke-width="5" stroke-linecap="round"/></svg>
-<h1>笘居を<em>探せ！</em></h1>
+<h1 aria-label="笘一首（とまいっしゅ）">
+ <span class="reading">とまいっしゅ</span>
+ <span class="cards"><span>笘</span><span>一</span><span>首</span></span>
+</h1>
+<p class="motto">その漢字、間違うべからず＿</p>
 <p>笘居高明教授の名前、見分けられる？<br>お題と同じ文字をタップしよう。</p>
 <div class="rules"><span>全10階</span><span>制限時間 60秒</span><em>お手つき −3秒</em></div>
 <button class="primary" id="start">挑戦する　→</button>
@@ -104,7 +118,7 @@ function message(t){clearTimeout(notice);$('note').textContent=t;notice=setTimeo
 const left=now=>60000-(now-start)-miss*3000;
 function tick(){let now=performance.now(),ms=left(now);if(ms<=0)return finish(false,now);$('time').textContent=(Math.ceil(ms/100)/10).toFixed(1);$('time').style.color=$('bar').style.backgroundColor=ms<10000?'#c9432d':'#23846a';$('bar').style.width=ms/600+'%';frame=requestAnimationFrame(tick)}
 function begin(){try{if(enabled){audio??=new AudioContext();audio.resume()}}catch{}n=1;miss=0;active=true;show('game');message('');draw();start=performance.now();tick()}
-function finish(win,now){if(!active)return;active=false;cancelAnimationFrame(frame);let r={timeout:!win&&left(now)<=0,win,n,ms:Math.round(now-start),miss,date:new Date().toLocaleDateString('ja-JP')};records.push(r);let saved=true;try{localStorage.setItem(key,JSON.stringify(records))}catch{saved=false}commercial(r,saved)}
+function finish(win,now){if(!active)return;active=false;cancelAnimationFrame(frame);let r={timeout:!win&&left(now)<=0,win,n,ms:Math.round(now-start),miss,date:new Date().toLocaleDateString('ja-JP')};r.name='ゲスト';records.push(r);let saved=true;try{localStorage.setItem(key,JSON.stringify(records))}catch{saved=false}commercial(r,saved)}
 const ads=[
  ['進路に迷うあなたへ','博士進学、今なら','0円！','＊クーリングオフ対象外です','#ffe769','#202750','#d12621'],
  ['世界へ羽ばたけ','英語力を上げたい？','教授室まで！','留学支援のご相談、第一声は日本語でOK。','#d2f3ff','#113975','#e34528'],
@@ -139,10 +153,31 @@ function rank(r,saved=true){
  function add(tag,t,c=''){let el=document.createElement(tag);el.className=c;el.textContent=t;box.append(el);return el}
  const score=x=>x.win?(x.ms/1000).toFixed(2)+'秒':x.n+'階到達';
  if(r){add('h2',r.win?'全階クリア！':r.timeout?'時間切れ！':'挑戦終了');add('div',score(r),'score');add('p','お手つき '+r.miss+'回　−'+r.miss*3+'秒')}
+ if(r){
+  const label=add('label','今回のランキング名');
+  label.htmlFor='nickname';
+  const input=add('input','');
+  input.id='nickname';input.maxLength=12;input.placeholder='ゲスト';input.autocomplete='off';
+  const status=add('small',saved?'12文字まで・自動保存（空欄はゲスト）':'この画面でのみ変更できます');
+  status.setAttribute('role','status');
+  input.oninput=()=>{
+   r.name=input.value.trim()||'ゲスト';
+   const name=box.querySelector('.current b');
+   if(name)name.textContent=r.name;
+   try{localStorage.setItem(key,JSON.stringify(records));status.textContent='「'+r.name+'」で保存しました'}
+   catch{status.textContent='端末に保存できませんでした'}
+  };
+ }
  add('h2','ランキング');add('small',saved?'このブラウザの記録・各上位5件':'保存できないため今回は一時表示です');
  for(let win of [true,false]){add('p',win?'クリアタイム':'到達階層');let list=records.filter(x=>x.win===win).reverse().sort((a,b)=>win?a.ms-b.ms:b.n-a.n);
  if(!list.length)add('small','まだ記録がありません');
- list.slice(0,5).forEach((x,i)=>{let row=add('div','','row'+(x===r?' current':''));for(let t of [i+1+'位',x.date,score(x)]){let span=document.createElement('span');span.textContent=t;row.append(span)}})}
+ list.slice(0,5).forEach((x,i)=>{
+  const row=add('div','','row'+(x===r?' current':''));
+  const place=document.createElement('span'),info=document.createElement('span'),result=document.createElement('span');
+  const name=document.createElement('b'),date=document.createElement('small');
+  place.textContent=(i+1)+'位';name.textContent=x.name||'ゲスト';date.textContent=x.date;result.textContent=score(x);
+  info.append(name,date);row.append(place,info,result);
+ })}
  $('retry').textContent=r?'もう一度挑戦':'挑戦する';window.scrollTo(0,0)}
 $('start').onclick=$('retry').onclick=begin;$('ranking').onclick=()=>rank();$('back').onclick=()=>show('home');$('quit').onclick=()=>finish(false,performance.now());
 </script></body></html>
