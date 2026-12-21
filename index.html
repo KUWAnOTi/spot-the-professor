@@ -118,6 +118,11 @@ let previous=-1;
 function commercial(r,saved){
  const choices=ads.filter((_,i)=>i!==previous),ad=choices[Math.floor(Math.random()*choices.length)];
  previous=ads.indexOf(ad);
+ const fris=ad[2]==='学際研に任せろ！';
+ const destination=fris?'学際研（FRIS）':'笘居研';
+ $('adLink').href=fris?'https://www.fris.tohoku.ac.jp/':'https://tomai.fris.tohoku.ac.jp/';
+ $('adLink').setAttribute('aria-label',destination+'の公式サイトを別タブで開く');
+ $('adLink').querySelector('footer div').textContent='▶▶ '+destination+'のHPへ！ ◀◀';
  $('adLink').classList.toggle('recruit',ad[2]==='少数精鋭！');
  ['badge','pitch','hook','punch'].forEach((id,i)=>$(id).textContent=ad[i]);
  ['--paper','--ink','--accent'].forEach((prop,i)=>$('ad').style.setProperty(prop,ad[i+4]));
