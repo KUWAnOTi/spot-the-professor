@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>笘居を探せ！</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193e36;background-color:#f7f3e6;background-image:linear-gradient(#79632b0a 1px,transparent 1px),linear-gradient(90deg,#79632b0a 1px,transparent 1px);background-size:23px 23px;font: bold 16px system-ui,"Yu Gothic",sans-serif}
+main{width:min(94%,680px);margin:auto;padding:18px 0 36px;text-align:center}header,.line{display:flex;align-items:center;justify-content:space-between}header{border-bottom:2px solid;padding-bottom:12px;font-size:14px;letter-spacing:2px}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}button:active{transform:translateY(2px)}header button,.outline{border:1.5px solid;border-radius:30px;padding:7px 16px;font-size:14px}
+.hero{padding:clamp(24px,6vh,68px) 0 20px}.art{width:min(73%,320px);overflow:visible}h1,h2,.kanji,.art text{font-family:"Yu Mincho","Hiragino Mincho ProN",serif}h1{font-size:clamp(45px,11vw,84px);letter-spacing:-.06em;margin:8px 0}em{color:#c9432d;font-style:normal}p{line-height:1.8;margin:10px 0;font-size:15px}.rules{display:flex;justify-content:center;gap:20px;font-size:14px;margin:18px auto 25px}.primary{display:block;background:#155847;color:white;width:min(92%,360px);padding:16px;border-radius:12px;box-shadow:0 4px #093b30;margin:0 auto 24px;font-size:20px;letter-spacing:3px}.link{text-decoration:underline;text-underline-offset:5px}
+.line{margin:18px 0 8px;font-size:17px}strong{font-size:26px;font-variant-numeric:tabular-nums}.track{height:7px;background:#dedacc;border-radius:8px;overflow:hidden}#bar{height:100%;background:#23846a}h2{font-size:clamp(24px,5vw,35px);margin:20px 0}#board{display:grid;gap:var(--gap);width:min(100%,var(--size));margin:auto;container-type:inline-size;grid-template-columns:repeat(var(--n),1fr)}
+.cell{min-width:0;padding:0;aspect-ratio:1;background:#fffdf6;border:1px solid #c8c5ae;border-radius:9%;box-shadow:0 2px #ddd6bd;display:grid;place-content:center;font-size:var(--font);line-height:1.15;white-space:pre;user-select:none}
+.mail{font-family:monospace;letter-spacing:-.05em}.shogi{background:#bf8844;padding:3px;gap:1px!important}.shogi button{background:#edc47e;border:none;border-radius:0;box-shadow:none;color:#352510}.piece{background:#ffe1a1;clip-path:polygon(50% 0,88% 14%,100% 100%,0 100%,12% 14%);width:1.5em;height:1.65em;display:grid;place-content:center;padding-top:.14em}.enemy{transform:rotate(180deg)}.bad{background:#ffb19e!important}#note{min-height:30px;color:#b33a25;margin:13px auto}.panel{margin:32px auto 24px;background:#fffdf6;border:1px solid #d4ceb6;padding:20px;border-radius:16px;max-width:480px}.score{font-size:40px}.row{display:flex;justify-content:space-between;border-top:1px solid #ddd8c5;padding:10px;font-size:14px}.current{background:#faebc6}small{font-size:12px} [hidden]{display:none!important}
+body:has(#ad[open]){overflow:hidden}
+#ad{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--ink);background:var(--paper);text-align:center;overscroll-behavior:contain}
+#ad[open]{display:flex;flex-direction:column}
+#skip{position:fixed;top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);width:46px;height:46px;z-index:3;display:grid;place-items:center;padding:0}
+#skip span{display:grid;place-items:center;background:white;border-radius:50%;width:23px;height:23px;font-size:12px;box-shadow:0 1px 4px #0006}
+.ribbon{background:var(--ink);color:#fff263;font-size:clamp(13px,2.5vmin,26px);letter-spacing:.12em;padding:calc(14px + env(safe-area-inset-top,0px)) 46px 14px;line-height:18px}
+.poster{position:relative;isolation:isolate;overflow:hidden;flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4vmin 2vw;gap:4vmin}
+.poster:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 12deg at 50% 54%,transparent 0 10deg,currentColor 10deg 20deg);opacity:.13}
+.poster b{transform:rotate(-6deg);background:var(--accent);color:white;padding:.35em 1em;font-size:clamp(18px,5vmin,60px);border:3px solid white;box-shadow:5px 5px var(--ink)}
+.poster h2{font:1000 min(8vw,9vh)/1.2 system-ui;margin:0;letter-spacing:-.065em;text-shadow:2px 2px white}
+.poster strong{color:var(--accent);font:1000 min(12vw,17vh)/1.2 system-ui;letter-spacing:-.075em;paint-order:stroke fill;-webkit-text-stroke:.1em white;text-shadow:.04em .07em var(--ink);animation:zoom 1.15s ease-in-out infinite}
+#punch{font-size:clamp(15px,3.8vmin,42px);background:white;padding:.5em .8em;border:3px solid;box-shadow:5px 5px var(--ink);line-height:1.45;overflow-wrap:anywhere;max-width:92vw}
+#ad footer{background:var(--ink);color:white;padding:1.8vmin 8px calc(1.8vmin + env(safe-area-inset-bottom,0px))}
+#ad footer div{color:#ffeb36;font-size:clamp(18px,4.6vmin,48px);animation:pulse 1s infinite alternate}
+#ad small{display:block;margin-top:8px;font-size:clamp(10px,1.6vmin,16px)}
+@keyframes zoom{50%{transform:scale(1.045) rotate(-2deg)}}
+@keyframes pulse{to{color:white;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){#ad *{animation:none}}
+@media(orientation:landscape) and (max-height:540px){.poster{gap:2vh;padding:2vh}#punch{margin:0}.poster strong{font-size:14vh}}
+.lab{margin:12px auto 0;max-width:430px;background:radial-gradient(circle at 95% -30%,#367966 0 25%,transparent 25.5%),#153f37;color:#fff9e7;border-radius:14px;text-align:left;padding:15px 18px;box-shadow:0 3px #b8b69f}
+.lab a,#adLink{color:inherit;text-decoration:none}
+.lab>a{display:flex;justify-content:space-between;align-items:center;font-size:21px;letter-spacing:2px}
+.lab small{display:block;font-size:10px;letter-spacing:2px;color:#f3d18a}
+.lab nav{display:flex;gap:8px;margin-top:12px}
+.lab nav a{flex:1;text-align:center;border:1px solid #ffffff70;border-radius:8px;line-height:42px;font-size:14px}
+.lab nav a:hover{background:#ffffff25}
+#adLink{display:flex;flex:1 0 auto;flex-direction:column;min-width:0}
+#adLink.recruit strong{font-size:min(11vw,15vh)}
+#adLink.recruit #punch{max-width:min(94vw,28em);text-wrap:balance}
+</style></head><body><main>
+<header><span>◉　笘居研究室</span><button id="sound">♪ 音あり</button></header>
+<section id="home">
+<div class="hero">
+<svg class="art" viewBox="0 0 320 154" aria-hidden="true">
+<g fill="#e7dfc8" stroke="#c3b89a" stroke-width="1.5"><rect x="15" y="42" width="77" height="82" rx="8" transform="rotate(-12 53 83)"/><rect x="228" y="34" width="77" height="82" rx="8" transform="rotate(11 266 75)"/></g>
+<g font-size="49" fill="#847f69" text-anchor="middle"><text x="53" y="101" transform="rotate(-12 53 83)">苫</text><text x="266" y="93" transform="rotate(11 266 75)">笛</text></g>
+<path d="M191 105L235 147" stroke="#173f36" stroke-width="18" stroke-linecap="round"/><circle cx="151" cy="67" r="60" fill="#fffdf4" stroke="#173f36" stroke-width="9"/><text x="151" y="95" text-anchor="middle" fill="#c9432d" font-size="79">笘</text><path d="M211 20l13 -14m-4 29 19 -5M86 121l-12 14" stroke="#c9432d" stroke-width="5" stroke-linecap="round"/></svg>
+<h1>笘居を<em>探せ！</em></h1>
+<p>笘居高明教授の名前、見分けられる？<br>お題と同じ文字をタップしよう。</p>
+<div class="rules"><span>全10階</span><span>制限時間 60秒</span><em>お手つき −3秒</em></div>
+<button class="primary" id="start">挑戦する　→</button>
+<button class="link" id="ranking">ランキングを見る</button></div>
+<aside class="lab">
+<a href="https://tomai.fris.tohoku.ac.jp/" target="_blank" rel="noopener noreferrer"><span><small>TOHOKU UNIVERSITY　/　TOMAI LAB</small>東北大学 笘居研究室</span>↗</a>
+<nav aria-label="笘居研究室の公式リンク">
+<a href="https://tomai.fris.tohoku.ac.jp/" target="_blank" rel="noopener noreferrer">公式HP ↗</a>
+<a href="https://x.com/tomailab" target="_blank" rel="noopener noreferrer">X ↗</a>
+<a href="https://www.instagram.com/tomailab/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+</nav></aside></section>
+<section id="game" hidden>
+<div class="line"><span><strong id="level"></strong> / 10 階</span><span>残り <strong id="time"></strong> 秒</span></div><div class="track"><div id="bar"></div></div>
+<h2>「<em id="target"></em>」を探せ！</h2><div id="board"></div><div id="note" role="status"></div><button class="outline" id="quit">挑戦を終了</button></section>
+<dialog id="ad" aria-label="架空広告">
+<button id="skip" aria-label="広告を閉じて結果を見る" autofocus><span>❌</span></button>
+<a id="adLink" href="https://tomai.fris.tohoku.ac.jp/" target="_blank" rel="noopener noreferrer" aria-label="笘居研究室の公式サイトを別タブで開く">
+<div class="ribbon">★ 研究室限定・特別広告 ★</div>
+<div class="poster"><b id="badge"></b><h2 id="pitch"></h2><strong id="hook"></strong><p id="punch"></p></div>
+<footer><div>▶▶ 笘居研のHPへ！ ◀◀</div>
+<small>※ ゲーム内の架空広告です。実際の募集・料金とは関係ありません。</small></footer></a>
+</dialog>
+<section id="results" hidden><div class="panel" id="summary"></div><button class="primary" id="retry">もう一度挑戦</button><button class="link" id="back">タイトルへ戻る</button></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),board=$('board'),key='tomai-scores-v1';
+const questions=[['笘'],['笘','苫'],['笘居','苫居','笘井'],['高明','髙明','高朋','高朗'],['笘','苫','笛','笞','筈'],['takaaki.tomai.e6','takaaki.tomoi.e6','takaaki.tomai.e9','takaaki.tomai.c6','takaaki.tonai.e6'],['笘居','苫居','笘届','笛居','笘局'],['高明','高朋','髙明','高眀','高日'],['笘居'],['笘','苫','苫','笛','笞','筥','笠']];
+let audio,enabled=true,n,start,miss,active=false,frame,notice,records=[];
+try{records=JSON.parse(localStorage.getItem(key))||[]}catch{}
+function show(id){for(const s of document.querySelectorAll('section'))s.hidden=s.id!==id}
+function tone(ok){
+ if(!enabled)return;
+ try{audio??=new AudioContext();audio.resume();
+ (ok?[988,784]:[155]).forEach((freq,i)=>{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.16;o.frequency.value=freq;o.type=ok?'sine':'triangle';g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+(ok?.46:.17));o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.5)})}catch{}
+}
+$('sound').onclick=()=>{enabled=!enabled;$('sound').textContent=enabled?'♪ 音あり':'音なし';if(enabled)tone(true)};
+function draw(){
+ const [answer,...others]=questions[n-1],shogi=n===9,mail=n===6,correct=shogi?4:Math.floor(Math.random()*n*n);
+ const pieces=['香桂銀金王金銀桂香','　飛　　　　　角　','歩歩歩歩歩歩歩歩歩','','','','歩歩歩歩歩歩歩歩歩','　角　　　　　飛　','香桂銀金玉金銀桂香'];
+ $('level').textContent=n;$('target').textContent=answer;
+ board.replaceChildren();board.className=shogi?'shogi':'';
+ board.style.cssText='--n:'+n+';--size:'+Math.min(680,n*155)+'px;--gap:'+(n>=7?2:4)+'px;--font:'+(100/n*(mail?.205:shogi?.51:answer.length===2?.39:.67))+'cqw';
+ for(let i=0;i<n*n;i++){
+ let b=document.createElement('button'),row=Math.floor(i/n);
+ let word=i===correct?answer:shogi?(pieces[row][i%9]||'').trim():others[Math.floor(Math.random()*others.length)];
+ b.className='cell '+(mail?'mail':'kanji');
+ if(shogi&&word){let p=document.createElement('span');p.className='piece'+(row<3?' enemy':'');p.textContent=word;if(word===answer){p.style.lineHeight='.87';p.style.fontSize='.83em';p.style.width='1.81em';p.style.height='1.99em';p.textContent='笘\n居'}b.append(p)}
+ else b.textContent=mail?word.replaceAll('.','.\n'):word;
+ b.onclick=()=>{if(!active||!board.contains(b))return;let now=performance.now();if(left(now)<=0)return finish(false,now);
+ tone(i===correct);
+ if(i===correct){if(n===10)return finish(true,now);n++;draw();message('正解！')}
+ else{miss++;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),300);message('お手つき！ −3秒');if(left(now)<=0)finish(false,now)}};
+ board.append(b)}
+}
+function message(t){clearTimeout(notice);$('note').textContent=t;notice=setTimeout(()=>$('note').textContent='',650)}
+const left=now=>60000-(now-start)-miss*3000;
+function tick(){let now=performance.now(),ms=left(now);if(ms<=0)return finish(false,now);$('time').textContent=(Math.ceil(ms/100)/10).toFixed(1);$('time').style.color=$('bar').style.backgroundColor=ms<10000?'#c9432d':'#23846a';$('bar').style.width=ms/600+'%';frame=requestAnimationFrame(tick)}
+function begin(){try{if(enabled){audio??=new AudioContext();audio.resume()}}catch{}n=1;miss=0;active=true;show('game');message('');draw();start=performance.now();tick()}
+function finish(win,now){if(!active)return;active=false;cancelAnimationFrame(frame);let r={timeout:!win&&left(now)<=0,win,n,ms:Math.round(now-start),miss,date:new Date().toLocaleDateString('ja-JP')};records.push(r);let saved=true;try{localStorage.setItem(key,JSON.stringify(records))}catch{saved=false}commercial(r,saved)}
+const ads=[
+ ['進路に迷うあなたへ','博士進学、今なら','0円！','＊クーリングオフ対象外です','#ffe769','#202750','#d12621'],
+ ['世界へ羽ばたけ','英語力を上げたい？','教授室まで！','留学支援のご相談、第一声は日本語でOK。','#d2f3ff','#113975','#e34528'],
+ ['圧力、足りてる？','化学工学会 超臨界部会','会員募集中！','臨界点を超えた出会いが、ここに。','#e5ffd7','#10493c','#ac2870'],
+ ['若手研究者、必見','研究したい若手は','学際研に任せろ！','分野の壁を越えて、まずは隣の研究室へ。','#ffe0ea','#422051','#b52037'],
+ ['深夜の研究室から','そのファイル、本当に','最終版？','最終版_修正済み_本当の最終版_v7.pptx','#e7e4ff','#272555','#ba273c'],
+ ['研究室の新習慣','明日のゼミの準備、','明日やる？','開始は朝9時です。','#ffedc7','#42291a','#ca3517'],
+ ['研究室選びで迷ったら','配属2名の','少数精鋭！','アットホームな環境で1年目から裁量権があります！','#fff36b','#182563','#e41c36']
+];
+let previous=-1;
+function commercial(r,saved){
+ const choices=ads.filter((_,i)=>i!==previous),ad=choices[Math.floor(Math.random()*choices.length)];
+ previous=ads.indexOf(ad);
+ $('adLink').classList.toggle('recruit',ad[2]==='少数精鋭！');
+ ['badge','pitch','hook','punch'].forEach((id,i)=>$(id).textContent=ad[i]);
+ ['--paper','--ink','--accent'].forEach((prop,i)=>$('ad').style.setProperty(prop,ad[i+4]));
+ show('ad');window.scrollTo(0,0);
+ $('ad').onclose=()=>{clearTimeout(adTimer);rank(r,saved);$('retry').focus({preventScroll:true})};
+ $('skip').onclick=()=>$('ad').close();
+ $('ad').showModal();
+ const adTimer=setTimeout(()=>$('ad').close(),10000);
+ $('ad').scrollTop=0;
+
+}
+function rank(r,saved=true){
+ show('results');let box=$('summary');box.replaceChildren();
+ function add(tag,t,c=''){let el=document.createElement(tag);el.className=c;el.textContent=t;box.append(el);return el}
+ const score=x=>x.win?(x.ms/1000).toFixed(2)+'秒':x.n+'階到達';
+ if(r){add('h2',r.win?'全階クリア！':r.timeout?'時間切れ！':'挑戦終了');add('div',score(r),'score');add('p','お手つき '+r.miss+'回　−'+r.miss*3+'秒')}
+ add('h2','ランキング');add('small',saved?'このブラウザの記録・各上位5件':'保存できないため今回は一時表示です');
+ for(let win of [true,false]){add('p',win?'クリアタイム':'到達階層');let list=records.filter(x=>x.win===win).reverse().sort((a,b)=>win?a.ms-b.ms:b.n-a.n);
+ if(!list.length)add('small','まだ記録がありません');
+ list.slice(0,5).forEach((x,i)=>{let row=add('div','','row'+(x===r?' current':''));for(let t of [i+1+'位',x.date,score(x)]){let span=document.createElement('span');span.textContent=t;row.append(span)}})}
+ $('retry').textContent=r?'もう一度挑戦':'挑戦する';window.scrollTo(0,0)}
+$('start').onclick=$('retry').onclick=begin;$('ranking').onclick=()=>rank();$('back').onclick=()=>show('home');$('quit').onclick=()=>finish(false,performance.now());
+</script></body></html>
+
+
