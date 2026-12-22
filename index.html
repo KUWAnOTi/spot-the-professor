@@ -86,7 +86,7 @@ body:has(#ad[open]){overflow:hidden}
 </main>
 <script>
 const $=id=>document.getElementById(id),board=$('board'),key='tomai-scores-v1';
-const questions=[['笘'],['笘','苫'],['笘居','苫居','笘井'],['高明','髙明','高朋','高朗'],['笘','苫','笛','笞','筈'],['takaaki.tomai.e6','takaaki.tomoi.e6','takaaki.tomai.e9','takaaki.tomai.c6','takaaki.tonai.e6'],['笘居','苫居','笘届','笛居','笘局'],['高明','高朋','髙明','高眀','高日'],['笘居'],['笘','苫','苫','笛','笞','筥','笠']];
+const questions=[['笘'],['笘','苫'],['笘居','苫居','笘井'],['高明','髙明','高朋','高朗'],['笘','苫','笛','笞','筈'],['takaaki.tomai','takaaki.tomoi','takaaki.tomia','takaaki.tomay','takaaki.tonai'],['笘居','苫居','笘届','笛居','笘局'],['高明','高朋','髙明','高眀','高日'],['笘居'],['笘','苫','苫','笛','笞','筥','笠']];
 let audio,enabled=true,n,start,miss,active=false,frame,notice,records=[];
 try{records=JSON.parse(localStorage.getItem(key))||[]}catch{}
 function show(id){for(const s of document.querySelectorAll('section'))s.hidden=s.id!==id}
